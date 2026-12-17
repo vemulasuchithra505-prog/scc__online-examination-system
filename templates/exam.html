@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="exam-box">
+
+    <h1>{{ exam.title }}</h1>
+
+    <p>Duration: {{ exam.duration }} minutes</p>
+
+    <form method="POST"
+          action="/submit/{{ exam.id }}"
+          onsubmit="return confirmSubmit()">
+
+        {% for q in questions %}
+
+        <div class="question">
+
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            <label>
+                <input type="radio" name="{{ q.id }}" value="A">
+                {{ q.option_a }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ q.id }}" value="B">
+                {{ q.option_b }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ q.id }}" value="C">
+                {{ q.option_c }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ q.id }}" value="D">
+                {{ q.option_d }}
+            </label>
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Submit Examination</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-box">
+
+    <h1>Examination Completed!</h1>
+
+    <h2>Your Result</h2>
+
+    <h1>{{ score }} / {{ total }}</h1>
+
+    <h3>
+        Percentage:
+        {{ "%.2f"|format(score * 100 / total) }}%
+    </h3>
+
+    {% if score >= total / 2 %}
+
+        <h2>Congratulations! You Passed!</h2>
+
+    {% else %}
+
+        <h2>Keep Practicing!</h2>
+
+    {% endif %}
+
+    <a href="/dashboard" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

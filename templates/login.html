@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Student Login</h2>
+    <p>Welcome back to ExamPortal!</p>
+
+    <form method="POST">
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email Address"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>New student?
+        <a href="/register">Register Here</a>
+    </p>
+
+</div>
+
+{% endblock %}
